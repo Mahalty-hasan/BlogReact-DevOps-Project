@@ -61,17 +61,8 @@ pipeline {
         stage('Import Images into Minikube') {
             steps {
                 sh '''
-                    docker save -o backend-image.tar "$BACKEND_IMAGE"
-                    docker cp backend-image.tar minikube:/tmp/backend-image.tar
-                    docker exec minikube ctr -n k8s.io images import /tmp/backend-image.tar
-                    docker exec minikube rm -f /tmp/backend-image.tar
-                    rm -f backend-image.tar
-
-                    docker save -o frontend-image.tar "$FRONTEND_IMAGE"
-                    docker cp frontend-image.tar minikube:/tmp/frontend-image.tar
-                    docker exec minikube ctr -n k8s.io images import /tmp/frontend-image.tar
-                    docker exec minikube rm -f /tmp/frontend-image.tar
-                    rm -f frontend-image.tar
+                    docker save "$BACKEND_IMAGE" | docker exec -i minikube ctr -n k8s.io images import -
+                    docker save "$FRONTEND_IMAGE" | docker exec -i minikube ctr -n k8s.io images import -
                 '''
             }
         }
