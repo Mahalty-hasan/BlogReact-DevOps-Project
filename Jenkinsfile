@@ -53,8 +53,8 @@ pipeline {
 
         stage('Trivy Security Scan') {
             steps {
-                sh 'trivy image --ignore-unfixed --exit-code 1 --severity HIGH,CRITICAL $BACKEND_IMAGE'
-                sh 'trivy image --ignore-unfixed --exit-code 1 --severity HIGH,CRITICAL $FRONTEND_IMAGE'
+               sh 'trivy image --db-repository public.ecr.aws/aquasecurity/trivy-db:2 --ignore-unfixed --exit-code 1 --severity HIGH,CRITICAL $BACKEND_IMAGE'
+               sh 'trivy image --db-repository public.ecr.aws/aquasecurity/trivy-db:2 --ignore-unfixed --exit-code 1 --severity HIGH,CRITICAL $FRONTEND_IMAGE'
             }
         }
 
