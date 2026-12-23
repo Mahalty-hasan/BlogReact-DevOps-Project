@@ -9,7 +9,9 @@ const pool = mysql.createPool({
   waitForConnections: true,
   connectionLimit: 10,
   queueLimit: 0,
-  namedPlaceholders: true,
+    namedPlaceholders: true,
+  allowPublicKeyRetrieval:
+    process.env.DB_ALLOW_PUBLIC_KEY_RETRIEVAL === 'true',
 });
 
 async function checkDbConnection() {

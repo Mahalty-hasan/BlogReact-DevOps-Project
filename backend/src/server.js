@@ -11,6 +11,10 @@ const authRoutes = require('./routes/auth');
 const postRoutes = require('./routes/posts');
 
 const app = express();
+
+// Trust the reverse proxy (Nginx) for client IP forwarding
+app.set('trust proxy', 1);
+
 const PORT = process.env.PORT || 5000;
 
 // --- Prometheus metrics ---
@@ -24,10 +28,17 @@ const httpRequestDuration = new client.Histogram({
 register.registerMetric(httpRequestDuration);
 
 app.use((req, res, next) => {
+  const route = req.originalUrl.split('?')[0];
   const end = httpRequestDuration.startTimer();
+
   res.on('finish', () => {
-    end({ method: req.method, route: req.path, status: res.statusCode });
+    end({
+      method: req.method,
+      route,
+      status: res.statusCode,
+    });
   });
+
   next();
 });
 
@@ -71,8 +82,10 @@ app.use((err, _req, res, _next) => {
 
 app.use((_req, res) => res.status(404).json({ error: 'Route not found' }));
 
-app.listen(PORT, () => {
-  console.log(`Blog API listening on port ${PORT}`);
-});
+if (require.main === module) {
+  app.listen(PORT, () => {
+    console.log(`Blog API listening on port ${PORT}`);
+  });
+}
 
 module.exports = app;
