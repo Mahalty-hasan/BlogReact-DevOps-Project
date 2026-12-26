@@ -139,7 +139,8 @@ pipeline {
     post {
         always {
             echo 'BlogReact EKS CI/CD pipeline finished.'
-            cleanWs()
+            deleteDir()
         }
     }
 }
+
