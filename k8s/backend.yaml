@@ -39,8 +39,8 @@ spec:
           type: RuntimeDefault
       containers:
         - name: backend
-          image: blogreact-blogapp-backend:latest
-          imagePullPolicy: Never
+          image: 244924579306.dkr.ecr.ap-south-1.amazonaws.com/blogreact-backend:latest
+          imagePullPolicy: IfNotPresent
           securityContext:
             allowPrivilegeEscalation: false
             capabilities:

@@ -4,14 +4,13 @@ metadata:
   name: frontend-service
   namespace: blogapp
 spec:
-  type: NodePort
+  type: LoadBalancer
   selector:
     app: frontend
   ports:
     - name: http
       port: 8080
       targetPort: 8080
-      nodePort: 30080
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -36,8 +35,8 @@ spec:
           type: RuntimeDefault
       containers:
         - name: frontend
-          image: blogreact-blogapp-frontend:latest
-          imagePullPolicy: Never
+          image: 244924579306.dkr.ecr.ap-south-1.amazonaws.com/blogreact-frontend:latest
+          imagePullPolicy: IfNotPresent
           securityContext:
             allowPrivilegeEscalation: false
             capabilities:
