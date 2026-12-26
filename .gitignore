@@ -40,3 +40,9 @@ kubectl-linux
 # Local Kubernetes credentials
 .kube/
 kubeconfig
+
+# Terraform plan files
+*.tfplan
+
+# Local AWS SSM port-forwarding configuration
+ssm-*.json

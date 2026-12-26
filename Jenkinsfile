@@ -58,6 +58,22 @@ pipeline {
             }
         }
 
+        stage('SonarQube Cloud Analysis') {
+            steps {
+                script {
+                    def scannerHome = tool 'SonarScanner'
+
+                    withSonarQubeEnv('SonarCloud') {
+                        sh """
+                            ${scannerHome}/bin/sonar-scanner \
+                              -Dsonar.qualitygate.wait=true \
+                              -Dsonar.qualitygate.timeout=300
+                        """
+                    }
+                }
+            }
+        }
+
         stage('Build ECR Images') {
             steps {
                 sh '''
